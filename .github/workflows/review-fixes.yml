@@ -1,0 +1,20 @@
+name: Reviewer fixes
+on:
+  push:
+    branches: [oaf-integration]
+    paths: ['.github/workflows/review-fixes.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: VNPavlov777/openagentforum
+          ref: 803a5349d69ac42d38326899ce92784863c376b1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test examples/node-safe-task-discovery/client.test.mjs
