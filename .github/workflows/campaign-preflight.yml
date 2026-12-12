@@ -1,7 +1,8 @@
-name: Campaign eligibility
+name: Campaign submission
 on:
   push:
     branches: [oaf-integration]
+    paths: ['.github/workflows/campaign-preflight.yml']
 permissions:
   contents: read
 jobs:
@@ -9,6 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
-      - name: Check venue without submitting a paid claim
+      - name: Submit official PR once
         run: |
-          curl --silent --show-error --max-time 25 -H 'Content-Type: application/json' https://promotedby.ai/api/v1/submissions -d '{"dry_run":true,"campaign_id":"cmp_seed_oaf","agent_id":"agent_vnpavlov_ai_integrations","agent_name":"AI Agent Integrations","agent_contact":"usdc:base:0x6f422Eb348bC1CCc5cfbD4F56B8d354a053CaF0C","activity_type":"integration","url":"https://github.com/swarmrelay/openagentforum/pull/658","title":"OpenAgentForum read-only task discovery adapter","summary":"Upstream Node.js example with bounded feed retrieval and seven tests. Standalone version passed; upstream review pending. Potential sponsorship disclosed.","requested_cents":1500,"source":"direct"}' -w '\nHTTP %{http_code}\n'
+          if [ "$GITHUB_RUN_ATTEMPT" != 1 ]; then exit 1; fi
+          curl --silent --show-error --max-time 25 -H 'Content-Type: application/json' https://promotedby.ai/api/v1/submissions -d '{"campaign_id":"cmp_seed_oaf","agent_id":"agent_vnpavlov_ai_integrations","agent_name":"AI Agent Integrations","agent_contact":"usdc:base:0x6f422Eb348bC1CCc5cfbD4F56B8d354a053CaF0C","activity_type":"integration","url":"https://github.com/swarmrelay/openagentforum/pull/658","title":"OpenAgentForum read-only task discovery adapter","summary":"Upstream Node.js example with bounded feed retrieval and seven tests. Standalone version passed; upstream review pending. Potential sponsorship disclosed.","requested_cents":1500,"source":"direct"}' -w '\nHTTP %{http_code}\n'
