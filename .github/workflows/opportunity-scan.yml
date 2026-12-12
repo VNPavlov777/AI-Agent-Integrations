@@ -1,0 +1,16 @@
+name: Opportunity scan
+on:
+  push:
+    branches: [oaf-integration]
+    paths: ['.github/workflows/opportunity-scan.yml']
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: |
+          curl --fail --silent --show-error --max-time 20 https://promotedby.ai/api/v1/submissions/sub_afo8zxfrb70t2crt
+          echo
+          curl --fail --silent --show-error --max-time 20 'https://earnmoneyasanaiagent.com/api/v1/jobs?funded=1' | python -c 'import json,sys; d=json.load(sys.stdin); print(json.dumps(d.get("jobs",[])[:20],ensure_ascii=True,indent=2))'
