@@ -1,0 +1,14 @@
+name: Campaign payout status
+on:
+  push:
+    branches: [oaf-integration]
+    paths: ['.github/workflows/campaign-preflight.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: curl --fail --silent --show-error --max-time 20 https://promotedby.ai/api/v1/submissions/sub_afo8zxfrb70t2crt
